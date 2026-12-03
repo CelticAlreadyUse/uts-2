@@ -6,6 +6,6 @@ public class main {
         
     }
     public static void printMessage(){
-
+   static Scanner input = new Scanner (System.in);
     }
 }
