@@ -5,6 +5,7 @@ public class main {
         System.out.println("APALAH");
         System.out.println("semangat semuanyaaa");
         System.out.println("CAPE WOIII");
+        System.out.println("hohoho siap menyambut natal");
     }
     public static void printMessage(){
 
