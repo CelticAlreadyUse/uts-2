@@ -3,6 +3,7 @@ public class main {
         System.err.println("Test");
         System.out.println("haiiiiiiiii");
         System.out.println("APALAH");
+        System.out.println("semangat semuanyaaa");
         
     }
     public static void printMessage(){
