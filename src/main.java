@@ -4,7 +4,7 @@ public class main {
         System.out.println("haiiiiiiiii");
         System.out.println("APALAH");
         System.out.println("semangat semuanyaaa");
-        
+        System.out.println("CAPE WOIII");
     }
     public static void printMessage(){
 
