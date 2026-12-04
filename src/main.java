@@ -2,8 +2,8 @@ import java.util.Scanner;
 
 public class main {
 
-    static final int[] ID_FILM = {1, 2, 3, 4, 5, 6};// Array untuk menyimpan ID film
-    static final String[] judul = {// Array untuk menyimpan daftar judul film
+    static final int[] ID_FILM = {1, 2, 3, 4, 5, 6}; // Array untuk menyimpan ID film
+    static final String[] judul = { // Array untuk menyimpan daftar judul film
             "Avengers",
             "Spider-Man",
             "Inside Out",
@@ -11,15 +11,19 @@ public class main {
             "Batman",
             "3726 MDPL"
     };
-    static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Horror"};// Array untuk menyimpan genre film
-    static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000};// Array untuk menyimpan harga film
-    static final String[] JADWAL = {"10:00", "13:00", "15:00", "17:00", "19:00", "21:00"};// Array untuk menyimpan jadwal film
+    static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Horror"}; // Array untuk menyimpan genre film
+    static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000}; // Array untuk menyimpan harga film
+    static final String[] JADWAL = {"10:00", "13:00", "15:00", "17:00", "19:00", "21:00"}; // Array untuk menyimpan jadwal film
 
-    static final int BARIS = 5;
-    static final int KOLOM = 6;
-    static final int JUMLAH_KURSI = BARIS * KOLOM;
+    static final int BARIS = 5; // menentukan jumlah baris kursi ke-5
+    static final int KOLOM = 6; // menentukan jumlah baris kursi ke-6
+    static final int JUMLAH_KURSI = BARIS * KOLOM; // menghitung total kursi yaitu : 5 x 6 = 30 
 
     static final boolean[][] TERPESAN = new boolean[judul.length][JUMLAH_KURSI];
+    // Array 2 dimensi untuk menyimpan status pemesanan kursi setiap film
+    // judul.length menentukan jumlah film yang tersedia
+    // JUMLAH_KURSI menentukan jumlah kursi untuk setiap film
+    // false berarti kursi belum dipesan, sedangkan true berarti kursi sudah dipesan
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -47,7 +51,7 @@ public class main {
         System.out.println("Terima kasih.");
         input.close();
     }
-
+    
     static int bacaAngka(Scanner input, String pesan, int min, int max) {
         while (true) {
             System.out.print(pesan);
@@ -75,15 +79,15 @@ public class main {
 
     }
 
-    static void tampilkanDaftarFilm() {
-        for (int film = 0; film < judul.length; film++) {
-            tampilkanFilm(film);
+    static void tampilkanDaftarFilm() {  // Method untuk menampilkan daftar semua film yang tersedia
+        for (int film = 0; film < judul.length; film++) { // Perulangan untuk memeriksa setiap film dalam array judul
+            tampilkanFilm(film); // Memanggil method tampilkanFilm untuk menampilkan informasi film berdasarkan indeks
         }
     }
 
-    static void tampilkanFilm(int film) {
-        System.out.println(ID_FILM[film] + ". " + judul[film] + " - " + GENRE[film]
-                + " - Rp" + HARGA[film] + " - Jadwal: " + JADWAL[film]);
+    static void tampilkanFilm(int film) {  // Method untuk menampilkan informasi film berdasarkan indeks yang diberikan
+        System.out.println(ID_FILM[film] + ". " + judul[film] + " - " + GENRE[film]   // Menampilkan ID, judul, genre, harga tiket, dan jadwal film
+                + " - Rp" + HARGA[film] + " - Jadwal: " + JADWAL[film]); // Menampilkan harga tiket film dan jadwal film sesuai indeks
     }
 
     static void tampilkanKursi(int penayangan, boolean[] pilihan) {
@@ -142,8 +146,9 @@ public class main {
         return true;
     }
 
-    public static int hitungTotal(int harga, int jumlah) {
-        return harga * jumlah;
+    public static int hitungTotal(int harga, int jumlah) {// Method untuk menghitung total harga tiket berdasarkan harga dan jumlah tiket
+
+        return harga * jumlah;// Mengembalikan hasil perkalian harga tiket dengan jumlah tiket
     }
 
     static void pesanTiket(Scanner input) {
@@ -165,7 +170,7 @@ public class main {
         int jumlah = bacaAngka(input, "Jumlah tiket: ", 1, tersedia);
         if (jumlah == -1) {
             return;
-        }
+        }  
 
         boolean[] pilihan = new boolean[JUMLAH_KURSI];
         if (!pilihKursi(input, penayangan, jumlah, pilihan)) {
