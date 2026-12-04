@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 public class main {
 
+    // Indeks yang sama pada semua array merujuk pada film yang sama.
     static final int[] ID_FILM = {1, 2, 3, 4, 5, 6}; // Array untuk menyimpan ID film
     static final String[] judul = { // Array untuk menyimpan daftar judul film
             "Avengers",
@@ -17,13 +18,17 @@ public class main {
 
     static final int BARIS = 5; // menentukan jumlah baris kursi ke-5
     static final int KOLOM = 6; // menentukan jumlah baris kursi ke-6
-    static final int JUMLAH_KURSI = BARIS * KOLOM; // menghitung total kursi yaitu : 5 x 6 = 30 
+    static final int JUMLAH_KURSI = BARIS * KOLOM; // Jumlah kursi dalam satu penayangan
 
     static final boolean[][] TERPESAN = new boolean[judul.length][JUMLAH_KURSI];
     // Array 2 dimensi untuk menyimpan status pemesanan kursi setiap film
     // judul.length menentukan jumlah film yang tersedia
     // JUMLAH_KURSI menentukan jumlah kursi untuk setiap film
     // false berarti kursi belum dipesan, sedangkan true berarti kursi sudah dipesan
+
+    // Anggota 4 — Simpan hingga 100 struk selama program berjalan.
+    static final String[] RIWAYAT = new String[100];
+    static int jumlahTransaksi = 0;
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -43,7 +48,7 @@ public class main {
                     pesanTiket(input);
                     break;
                 case 3:
-                    System.out.println("Fitur riwayat pemesanan belum tersedia.");
+                    tampilkanRiwayat();
                     break;
             }
         } while (menu != 4 && menu != -1);
@@ -51,7 +56,7 @@ public class main {
         System.out.println("Terima kasih.");
         input.close();
     }
-    
+
     static int bacaAngka(Scanner input, String pesan, int min, int max) {
         while (true) {
             System.out.print(pesan);
@@ -65,6 +70,7 @@ public class main {
             for (int i = 0; i < teks.length() && valid; i++) {
                 int digit = teks.charAt(i) - '0';
 
+                // Periksa batas int sebelum perkalian agar angka besar tidak meluap.
                 if (digit < 0 || digit > 9 || angka > (Integer.MAX_VALUE - digit) / 10) {
                     valid = false;
                 } else {
@@ -146,20 +152,28 @@ public class main {
         return true;
     }
 
-    public static int hitungTotal(int harga, int jumlah) {// Method untuk menghitung total harga tiket berdasarkan harga dan jumlah tiket
-
-        return harga * jumlah;// Mengembalikan hasil perkalian harga tiket dengan jumlah tiket
+    // Anggota 4 — Pembayaran, konfirmasi, struk, dan riwayat.
+    // Kalikan harga satu tiket dalam rupiah dengan jumlah tiket yang dipilih.
+    public static int hitungTotal(int harga, int jumlah) {
+        return harga * jumlah;
     }
 
+    // Gunakan Scanner yang sama untuk memesan kursi dan memproses pembayaran.
+    // Method ini menyimpan transaksi setelah dikonfirmasi dan tidak mengembalikan nilai.
     static void pesanTiket(Scanner input) {
+        if (jumlahTransaksi == RIWAYAT.length) {
+            System.out.println("Riwayat penuh. Pemesanan baru tidak dapat disimpan.");
+            return;
+        }
+
         tampilkanDaftarFilm();
         int id = bacaAngka(input, "Pilih ID film: ", 1, ID_FILM.length);
         if (id == -1) {
             return;
         }
 
+        // ID mulai dari 1. Karena setiap film punya satu jadwal, indeks film juga indeks penayangan.
         int film = id - 1;
-
         int penayangan = film;
         int tersedia = hitungKursiKosong(penayangan);
         if (tersedia == 0) {
@@ -170,8 +184,9 @@ public class main {
         int jumlah = bacaAngka(input, "Jumlah tiket: ", 1, tersedia);
         if (jumlah == -1) {
             return;
-        }  
+        }
 
+        // Pilihan disimpan sementara supaya kursi tetap tersedia jika transaksi batal.
         boolean[] pilihan = new boolean[JUMLAH_KURSI];
         if (!pilihKursi(input, penayangan, jumlah, pilihan)) {
             return;
@@ -181,6 +196,99 @@ public class main {
         System.out.println("Film: " + judul[film]);
         System.out.println("Jadwal: " + JADWAL[film]);
         System.out.println("Jumlah tiket: " + jumlah);
-        System.out.println("Total harga: Rp" + hitungTotal(HARGA[film], jumlah));
+        int total = hitungTotal(HARGA[film], jumlah);
+        System.out.println("Total harga: Rp" + total);
+
+        String nama;
+        do {
+            System.out.print("Nama pemesan: ");
+            if (!input.hasNextLine()) {
+                return;
+            }
+            nama = input.nextLine().trim();
+            if (nama.isEmpty()) {
+                System.out.println("Nama pemesan tidak boleh kosong.");
+            }
+        } while (nama.isEmpty());
+
+        // Gunakan 0 untuk batal. Pembayaran kurang dari total harus diisi ulang.
+        int bayar;
+        do {
+            bayar = bacaAngka(input, "Uang bayar (0 untuk batal): Rp", 0, Integer.MAX_VALUE);
+            if (bayar == -1) {
+                return;
+            }
+            if (bayar == 0) {
+                System.out.println("Pemesanan dibatalkan.");
+                return;
+            }
+            if (bayar < total) {
+                System.out.println("Uang bayar kurang Rp" + (total - bayar) + ".");
+            }
+        } while (bayar < total);
+
+        System.out.println("Kembalian: Rp" + (bayar - total));
+        int konfirmasi = bacaAngka(input, "Konfirmasi (1 = ya, 2 = batal): ", 1, 2);
+        if (konfirmasi != 1) {
+            System.out.println("Pemesanan dibatalkan.");
+            return;
+        }
+
+        // Nomor struk dimulai dari 1. Indeks array riwayat dimulai dari 0.
+        String struk = buatStruk(jumlahTransaksi + 1, nama, film, pilihan, jumlah, bayar);
+        // Setelah konfirmasi, tandai kursi terpesan dan simpan struk ke riwayat.
+        for (int kursi = 0; kursi < JUMLAH_KURSI; kursi++) {
+            if (pilihan[kursi]) {
+                TERPESAN[penayangan][kursi] = true;
+            }
+        }
+        RIWAYAT[jumlahTransaksi] = struk;
+        jumlahTransaksi++;
+
+        System.out.println("Pemesanan berhasil.");
+        System.out.println(struk);
+    }
+
+    // Susun dan kembalikan struk sebagai String dari nomor transaksi, nama, indeks film,
+    // array pilihan kursi, jumlah tiket, dan uang bayar dalam rupiah.
+    static String buatStruk(int id, String nama, int film, boolean[] pilihan, int jumlah, int bayar) {
+        String daftarKursi = "";
+        for (int kursi = 0; kursi < pilihan.length; kursi++) {
+            if (pilihan[kursi]) {
+                if (!daftarKursi.isEmpty()) {
+                    daftarKursi += ", ";
+                }
+                // Bagikan indeks dengan jumlah kolom untuk baris, lalu pakai sisanya untuk kolom.
+                int baris = kursi / KOLOM + 1;
+                int kolom = kursi % KOLOM + 1;
+                daftarKursi += baris + "-" + kolom;
+            }
+        }
+
+        int total = hitungTotal(HARGA[film], jumlah);
+        return "=== Struk Pemesanan #" + id + " ==="
+                + "\nNama: " + nama
+                + "\nFilm: " + judul[film]
+                + "\nJadwal: " + JADWAL[film]
+                + "\nKursi (baris-kolom): " + daftarKursi
+                + "\nJumlah tiket: " + jumlah
+                + "\nTotal harga: Rp" + total
+                + "\nUang bayar: Rp" + bayar
+                + "\nKembalian: Rp" + (bayar - total);
+    }
+
+    // Tampilkan semua struk yang tersimpan dengan for, tanpa parameter atau nilai balik.
+    static void tampilkanRiwayat() {
+        System.out.println("\n=== Riwayat Pemesanan ===");
+        if (jumlahTransaksi == 0) {
+            System.out.println("Belum ada pemesanan.");
+            return;
+        }
+
+        // Baca hanya bagian array yang sudah terisi.
+        for (int transaksi = 0; transaksi < jumlahTransaksi; transaksi++) {
+            System.out.println(RIWAYAT[transaksi]);
+            System.out.println();
+        }
     }
 }
