@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Scanner;
 
 public class Main {
    static final int[] ID_FLIM = {1, 2, 3, 4, 5};// Array untuk menyimpan ID film
@@ -78,12 +79,7 @@ public class Main {
     }
 
     public static void main(String[] args) {// Metode main untuk mencoba program
-        Scanner input = new Scanner(System.in);// Membuat Scanner untuk menerima input pengguna
-        
-        int[] hargaFilm = {// Array untuk menyimpan harga setiap film
-            45000, 40000, 35000, 35000, 45000
-        };
-        pesanTiket(input, judul, hargaFilm);// Memanggil prosedur pemesanan tiket
+
     
     }
 }
