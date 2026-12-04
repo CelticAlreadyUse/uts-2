@@ -1,13 +1,21 @@
+import java.util.Scanner;
+
 public class main {
+
     public static void main(String[] args){
-        System.err.println("Test");
-        System.out.println("haiiiiiiiii");
-        System.out.println("APALAH");
-        System.out.println("semangat semuanyaaa");
-        System.out.println("CAPE WOIII");
-        System.out.println("hohoho siap menyambut natal");
-    }
-    public static void printMessage(){
+        Scanner input = new Scanner(System.in);
+        int menu;
+        do {
+             System.out.println("\n== Bioskop ===");
+             System.out.println("1. Lihat daftar film");
+             System.out.println("2. Pesan tiket");
+             System.out.println("3. Lihat Riwayat Pemesanan");
+             System.out.println("4. Keluar");
+
+        }while(menu != 4 && menu != -1){
+            System.out.println("Terima kasih");
+            input.close();
+        }
 
     }
 }
