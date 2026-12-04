@@ -1,10 +1,9 @@
-import java.util.Scanner;
+import java.util.Scanner;//Perintah untuk memasukkan atau memanggil kelas Scanner dari pustaka bawaan Java 
 
-public class main {
-
+public class main {//Kelas yang bisa diakses dari kelas manapun
     // Indeks yang sama pada semua array merujuk pada film yang sama.
-    static final int[] ID_FILM = {1, 2, 3, 4, 5, 6}; // Array untuk menyimpan ID film
-    static final String[] judul = { // Array untuk menyimpan daftar judul film
+    static final int[] ID_FILM = {1, 2, 3, 4, 5, 6}; // Array untuk menyimpan ID film dengan tipe data integer 
+    static final String[] judul = { // Array untuk menyimpan daftar judul film dengan tipe data string
             "Avengers",
             "Spider-Man",
             "Inside Out",
@@ -15,7 +14,6 @@ public class main {
     static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Horror"}; // Array untuk menyimpan genre film
     static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000}; // Array untuk menyimpan harga film
     static final String[] JADWAL = {"10:00", "13:00", "15:00", "17:00", "19:00", "21:00"}; // Array untuk menyimpan jadwal film
-
     static final int BARIS = 5; // menentukan jumlah baris kursi ke-5
     static final int KOLOM = 6; // menentukan jumlah baris kursi ke-6
     static final int JUMLAH_KURSI = BARIS * KOLOM; // Jumlah kursi dalam satu penayangan
@@ -30,60 +28,84 @@ public class main {
     static final String[] RIWAYAT = new String[100];
     static int jumlahTransaksi = 0;
 
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        int menu;
-        do {
-            System.out.println("\n=== Bioskop ===");
-            System.out.println("1. Lihat daftar film");
-            System.out.println("2. Pesan tiket");
-            System.out.println("3. Lihat riwayat pemesanan");
-            System.out.println("4. Keluar");
-            menu = bacaAngka(input, "Pilih menu: ", 1, 4);
-            switch (menu) {
-                case 1:
-                    tampilkanDaftarFilm();
-                    break;
-                case 2:
-                    pesanTiket(input);
-                    break;
-                case 3:
-                    tampilkanRiwayat();
-                    break;
-            }
-        } while (menu != 4 && menu != -1);
 
-        System.out.println("Terima kasih.");
-        input.close();
-    }
 
-    static int bacaAngka(Scanner input, String pesan, int min, int max) {
-        while (true) {
-            System.out.print(pesan);
-            if (!input.hasNextLine()) {
-                return -1;
-            }
+    //TAMI ANGGOTA 1
+   public static void main(String[] args) { // Method utama yang menjadi titik awal jalannya program Java.
+    Scanner input = new Scanner(System.in); // Perintah untuk menerima input dari pengguna melalui keyboard.
+    int menu; // Deklarasi variabel menu dalam tipe data integer.
+    do { // Menjalankan perulangan dengan isi dalam {} dijalankan terlebih dahulu, kemudian syarat perulangan diperiksa.
+        System.out.println("\n== Bioskop ==="); // \n untuk membuat baris baru sebelum menampilkan tulisan Bioskop.
+        System.out.println("1. Lihat daftar film"); // Menampilkan pilihan menu untuk melihat daftar film.
+        System.out.println("2. Pesan tiket"); // Menampilkan pilihan menu untuk memesan tiket.
+        System.out.println("3. Lihat Riwayat Pemesanan"); // Menampilkan pilihan menu untuk melihat riwayat pemesanan.
+        System.out.println("4. Keluar"); // Menampilkan pilihan menu untuk keluar dari program.
 
-            String teks = input.nextLine().trim();
-            int angka = 0;
-            boolean valid = !teks.isEmpty();
-            for (int i = 0; i < teks.length() && valid; i++) {
-                int digit = teks.charAt(i) - '0';
+        menu = bacaAngka(input, "Pilih menu : ", 1, 4); // Memanggil method bacaAngka untuk menerima dan memvalidasi input pengguna.
 
-                // Periksa batas int sebelum perkalian agar angka besar tidak meluap.
-                if (digit < 0 || digit > 9 || angka > (Integer.MAX_VALUE - digit) / 10) {
-                    valid = false;
-                } else {
-                    angka = angka * 10 + digit;
+        switch (menu) { // Percabangan switch untuk menjalankan fitur sesuai nilai menu yang dipilih pengguna.
+            case 1: // Menjalankan perintah jika pengguna memilih menu 1.
+                tampilkanDaftarFilm(); // Memanggil method tampilkanDaftarFilm untuk menampilkan daftar film.
+                break; // Menghentikan proses pada case 1 agar tidak melanjutkan ke case berikutnya.
+
+            case 2: // Menjalankan perintah jika pengguna memilih menu 2.
+                pesanTiket(input); // Memanggil method pesanTiket dan mengirimkan objek Scanner sebagai parameter.
+                break; // Menghentikan proses pada case 2 agar tidak melanjutkan ke case berikutnya.
+
+            case 3: // Menjalankan perintah jika pengguna memilih menu 3.
+                tampilkanRiwayat(); // Memanggil method tampilkanRiwayat untuk menampilkan riwayat pemesanan.
+                break; // Menghentikan proses pada case 3 agar tidak melanjutkan ke case berikutnya.
                 }
-            }
-            if (valid && angka >= min && angka <= max) {
-                return angka;
-            }
-            System.out.println("Masukkan angka " + min + " sampai " + max + ".");
+
+      } while (menu != 4 && menu != -1); // Perulangan terus berjalan selama menu bukan 4 dan bukan -1. Angka 4 digunakan untuk keluar, sedangkan -1 menandakan input telah berakhir.
+    System.out.println("Terima kasih"); // Menampilkan pesan terima kasih setelah perulangan selesai.
+    input.close(); // Menutup objek Scanner setelah tidak digunakan lagi.
+}
+
+static int bacaAngka(Scanner input, String pesan, int min, int max) {
+    // Method untuk membaca input angka sekaligus memeriksa apakah input sesuai dengan ketentuan.
+    // Parameter input digunakan untuk membaca masukan, pesan untuk menampilkan instruksi,
+    // min untuk batas angka terkecil, dan max untuk batas angka terbesar.
+
+    while (true) { // Melakukan perulangan terus-menerus sampai input valid atau input berakhir.
+        System.out.print(pesan); // Menampilkan pesan tanpa berpindah ke baris berikutnya.
+
+        if (!input.hasNextLine()) { // Memeriksa apakah masih ada baris input yang dapat dibaca.
+            return -1; // Mengembalikan nilai -1 jika tidak ada input lagi sehingga method selesai.
         }
 
+        String teks = input.nextLine().trim(); // Membaca input pengguna sebagai String dan untuk \n untuk menghapus spasi di awal serta akhir teks.
+        int angka = 0; // Mendeklarasikan variabel angka dengan tipe data integer dan nilai awal 0.
+        boolean valid = !teks.isEmpty(); // Menentukan apakah input tidak kosong. Jika kosong, valid bernilai false.
+
+        for (int i = 0; i < teks.length() && valid; i++) {
+            // Memeriksa setiap karakter dalam input selama masih ada karakter dan input masih valid.
+
+            int digit = teks.charAt(i) - '0'; // Mengubah karakter angka menjadi nilai integer dengan mengurangi kode karakter '0'.
+
+            if (digit < 0 || digit > 9 || angka > (Integer.MAX_VALUE - digit) / 10) {
+                // Memeriksa apakah karakter bukan angka 0-9 atau nilai angka melebihi batas maksimum integer.
+
+                valid = false; // Mengubah status menjadi false jika ditemukan karakter yang tidak valid atau angka terlalu besar.
+
+            } else {
+                // Dijalankan jika karakter merupakan angka yang valid dan tidak menyebabkan nilai berlebih.
+                angka = angka * 10 + digit; // Menambahkan digit ke variabel angka untuk membentuk bilangan secara bertahap.
+            }
+        }
+
+        if (valid && angka >= min && angka <= max) {
+            // Memeriksa apakah input valid serta berada di antara batas minimum dan maksimum.
+
+            return angka; // Mengembalikan nilai angka ke bagian program yang memanggil method bacaAngka.
+        }
+
+        System.out.println("Masukkan angka " + min + " sampai " + max + ".");
+        // Menampilkan pesan jika input tidak sesuai dan meminta pengguna memasukkan angka kembali.
     }
+}
+
+    // BATAS 
 
     static void tampilkanDaftarFilm() {  // Method untuk menampilkan daftar semua film yang tersedia
         for (int film = 0; film < judul.length; film++) { // Perulangan untuk memeriksa setiap film dalam array judul
