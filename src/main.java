@@ -15,13 +15,6 @@ public class main {
     static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000};// Array untuk menyimpan harga film
     static final String[] JADWAL = {"10:00", "13:00", "15:00", "17:00", "19:00", "21:00"};// Array untuk menyimpan jadwal film
 
-    /*
-     * Tujuan: menjalankan menu bioskop.
-     * Materi: Scanner, do-while, dan switch.
-     * Parameter: args adalah argumen terminal yang tidak digunakan.
-     * Return: tidak ada.
-     * Cara kerja: baca pilihan, jalankan fitur terkait, lalu kembali ke menu.
-     */
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int menu;
@@ -48,14 +41,6 @@ public class main {
         System.out.println("Terima kasih.");
         input.close();
     }
-
-    /*
-     * Tujuan: membaca bilangan bulat dalam rentang yang diizinkan.
-     * Materi: Scanner, String, for, while, operator, dan if.
-     * Parameter: input pembaca terminal, pesan petunjuk, min dan max batas inklusif.
-     * Return: angka valid atau -1 jika input berakhir.
-     * Cara kerja: baca satu baris, periksa setiap digit, lalu ulangi jika nilainya tidak valid.
-     */
 
     static int bacaAngka(Scanner input, String pesan, int min, int max) {
         while (true) {
@@ -85,49 +70,21 @@ public class main {
 
     }
 
-    /*
-     * Tujuan: menampilkan semua film dan jadwalnya.
-     * Materi: array dan for.
-     * Parameter: tidak ada.
-     * Return: tidak ada.
-     * Cara kerja: kirim setiap indeks film ke method tampilkanFilm.
-     */
     static void tampilkanDaftarFilm() {
         for (int film = 0; film < judul.length; film++) {
             tampilkanFilm(film);
         }
     }
 
-    /*
-     * Tujuan: menampilkan informasi satu film.
-     * Materi: array dan penggabungan String.
-     * Parameter: film adalah indeks film.
-     * Return: tidak ada.
-     * Cara kerja: baca judul, genre, harga, dan jadwal pada indeks yang sama.
-     */
     static void tampilkanFilm(int film) {
         System.out.println(ID_FILM[film] + ". " + judul[film] + " - " + GENRE[film]
                 + " - Rp" + HARGA[film] + " - Jadwal: " + JADWAL[film]);
     }
 
-    /*
-     * Tujuan: menghitung total harga tiket.
-     * Materi: perkalian dan tipe data int.
-     * Parameter: harga per tiket dan jumlah tiket.
-     * Return: total harga dalam rupiah.
-     * Cara kerja: kalikan harga dengan jumlah.
-     */
     public static int hitungTotal(int harga, int jumlah) {
         return harga * jumlah;
     }
 
-    /*
-     * Tujuan: memilih film dan menampilkan total harga tiket.
-     * Materi: Scanner, array, percabangan, dan aritmatika.
-     * Parameter: input adalah pembaca terminal yang dipakai menu.
-     * Return: tidak ada.
-     * Cara kerja: baca ID film dan jumlah tiket, lalu hitung dan cetak total.
-     */
     static void pesanTiket(Scanner input) {
         tampilkanDaftarFilm();
         int id = bacaAngka(input, "Pilih ID film: ", 1, ID_FILM.length);
