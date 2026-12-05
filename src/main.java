@@ -117,62 +117,70 @@ static int bacaAngka(Scanner input, String pesan, int min, int max) {
         System.out.println(ID_FILM[film] + ". " + judul[film] + " - " + GENRE[film]   // Menampilkan ID, judul, genre, harga tiket, dan jadwal film
                 + " - Rp" + HARGA[film] + " - Jadwal: " + JADWAL[film]); // Menampilkan harga tiket film dan jadwal film sesuai indeks
     }
-
-    static void tampilkanKursi(int penayangan, boolean[] pilihan) {
-        System.out.println("O = tersedia, X = terpesan, P = pilihan sementara");
-        System.out.println("    1 2 3 4 5 6");
-        for (int baris = 0; baris < BARIS; baris++) {
-            System.out.print((baris + 1) + "   ");
-            for (int kolom = 0; kolom < KOLOM; kolom++) {
-                int kursi = baris * KOLOM + kolom;
-                if (TERPESAN[penayangan][kursi]) {
-                    System.out.print("X ");
-                } else if (pilihan[kursi]) {
-                    System.out.print("P ");
-                } else {
-                    System.out.print("O ");
+        //anggota 3
+    static void tampilkanKursi(int penayangan, boolean[] pilihan) {//menampilkan denah atau dari daftar kursi yang tersedia di bioskop
+        System.out.println("O = tersedia, X = terpesan, P = pilihan sementara");//mencetak teks keterangan untuk kursi   
+        System.out.println("    1 2 3 4 5 6");//menapilkan angka untuk baris dan kolom untuk kursi
+        for (int baris = 0; baris < BARIS; baris++) {//mengulang pencetakan baris kursi satu persatu dari baris atas hingga baris paling bawah
+            System.out.print((baris + 1) + "   ");//mencetak nomer baris yang dimulai dari 1 
+            for (int kolom = 0; kolom < KOLOM; kolom++) {//mengulang proses pengecekan dan pencetakan setiap kursi dari kiri ke kanan dalam saru baris  
+                int kursi = baris * KOLOM + kolom;//mengubah posisi kordinat 2 dimensi menjadi satu nomer urut indeks kursi
+                if (TERPESAN[penayangan][kursi]) {//mengecek apakah kursi sudah dalam status terpesan atau belum 
+                    System.out.print("X ");//mencetak teks x yang memandakan kursi terebut sudah terpesan
+                } else if (pilihan[kursi]) {//mengecek apakah suatu kursi sedang dalam status pilihan sementara oleh user atau 
+                    System.out.print("P ");//mencetak teks P yang akan menandakan kursi menjadi pilihan sementara
+                } else {//jika satus kursi buka termasuk untuk kedua cabang diatas maka akan masuk pada pengecekan yang terakhir yaitu kursi tersedia
+                    System.out.print("O ");//mencetak teks O yang menandakan kursi tersebut tersedai 
                 }
             }
-            System.out.println();
+            System.out.println();//mencetak jarak 
         }
     }
 
-    static int hitungKursiKosong(int penayangan) {
-        int kosong = 0;
-        for (int kursi = 0; kursi < JUMLAH_KURSI; kursi++) {
-            if (!TERPESAN[penayangan][kursi]) {
-                kosong++;
+    static int hitungKursiKosong(int penayangan) {//menghitung jumlah total kursi yang masih kosong atau masih tersedia pada jadwal penayanga trtentu 
+        int kosong = 0;//membuat sebuah variabel penampungan perhitungan bertipe bilangan bulat yang memilki nilai awal 0
+        for (int kursi = 0; kursi < JUMLAH_KURSI; kursi++) {//mengulang untuk mengecek kursi satu persatu dari kursi yang pertama hingga kursi terakhir 
+            if (!TERPESAN[penayangan][kursi]) {//mengecek apakah suatu kursi pada penayangan tertentu belum dipesan 
+                kosong++;//menambahkan nilai perhitungan kursi kosong sebesar 1
             }
         }
-        return kosong;
+        return kosong;//mengahkiri jalannya method hitungsisa kosong
     }
 
-    static boolean pilihKursi(Scanner input, int penayangan, int jumlah, boolean[] pilihan) {
-        int dipilih = 0;
+    static boolean pilihKursi(Scanner input, int penayangan, int jumlah, boolean[] pilihan) {//menangani proses input pemilihan kursi oleh user  
+        //juga sebagai fungsi untuk mengvalidsi untuk apakah kursi yang dipilih valid atau tidak 
+        int dipilih = 0;//berfungsi membuat membuat sebuah variabel perhitungan bertipe bilangan bulat yang nila diawalkan diatur dari 0
         while (dipilih < jumlah) {
+        //mengulang peroses perhitungan input nomer kursi kepada pengguna secara terus menerus selama jumlah kursi valid yang dipilih belum mencapai total tiket yang ingin dibeli
             tampilkanKursi(penayangan, pilihan);
+            //berfungsi untuk memanggil dan menjalankan method tamilkankursi untuk mengecek denah status ketersedian kursisesuai jadwal dan daftar kursi pilihan sementara
             System.out.println("Pilih kursi " + (dipilih + 1) + " dari " + jumlah + ".");
+            //menampilkan teks petunjuk kehasil output yang memberi tahu kepada user urutan kursi keberapa yang sedang mereka pilih dari total tiket yang dipesan
             int baris = bacaAngka(input, "Baris: ", 1, BARIS);
-            if (baris == -1) {
-                return false;
+            //meminta user untuk memasukan nomer baris kursi sekaligus untuk mengvalidasi agar angka yang dimasukan masih dalam rentang yang valid lalu akan disimpas kedalam variabel
+            if (baris == -1) {//mengecek apakah user memilih untuk membatalkan proses pemesanan kursi 
+                return false;//menghentikan langsung jalanya method pilihkursi dan juga untuk memberi status false 
             }
             int kolom = bacaAngka(input, "Kolom: ", 1, KOLOM);
-            if (kolom == -1) {
-                return false;
+            //berfungsi untuk meminta user untuk memasukan nomer kolom kursi sekaligus untuk memastikan angka yang dimasukan sudah valid
+            if (kolom == -1) {//mengecek apakah user memilih untuk membatalkan proses pemesanan   
+                return false;//menghentikan langsung method pilihankursi dan mengirimkan status false 
             }
 
-            int kursi = (baris - 1) * KOLOM + (kolom - 1);
-            if (TERPESAN[penayangan][kursi]) {
-                System.out.println("Kursi sudah dipesan.");
+            int kursi = (baris - 1) * KOLOM + (kolom - 1);//untuk mengonversi nomer baris dan kolom yang diketik user menjadi nomer urut indeks array
+            if (TERPESAN[penayangan][kursi]) {//mengecek apakah kursi pada nomer indeks yang baru saja dihitung tersebut sudah dibeli oleh orang lain sebelumnya 
+                System.out.println("Kursi sudah dipesan.");//mencetak teks kursi sudah dipesan 
             } else if (pilihan[kursi]) {
-                System.out.println("Kursi sudah dipilih dalam transaksi ini.");
-            } else {
+                //mengecek apakah kursi tersebut sudah sempat dipilih sebelumnya oleh user yang sama dalam transaksi pemesanan yang sedang berlaku 
+                System.out.println("Kursi sudah dipilih dalam transaksi ini.");//mencetak teks kursi sudah dipilih dalam transaksi ini 
+            } else {//menyiapkan pilihan kursi user apabila kursi tersebut dipastikan benar benar kosong
                 pilihan[kursi] = true;
-                dipilih++;
+                //berfungsi untuk mencatat dan menadai bahwa kursi pada indeks kursi sudah masuk ke dalam daftar pilihan semntara user
+                dipilih++;//menambahkan perhitungan jumlah jumlah kursi yang sudah berhasil dipilih sebesar 1
             }
         }
-        return true;
-    }
+        return true;//mengakhiri fungsi dari pilihankursi juga mengirim status true 
+    } 
 
     // Anggota 4 — Pembayaran, konfirmasi, struk, dan riwayat.
     // Kalikan harga satu tiket dalam rupiah dengan jumlah tiket yang dipilih.
@@ -259,9 +267,9 @@ static int bacaAngka(Scanner input, String pesan, int min, int max) {
         // Nomor struk dimulai dari 1. Indeks array riwayat dimulai dari 0.
         String struk = buatStruk(jumlahTransaksi + 1, nama, film, pilihan, jumlah, bayar);
         // Setelah konfirmasi, tandai kursi terpesan dan simpan struk ke riwayat.
-        for (int kursi = 0; kursi < JUMLAH_KURSI; kursi++) {
-            if (pilihan[kursi]) {
-                TERPESAN[penayangan][kursi] = true;
+        for (int kursi = 0; kursi < JUMLAH_KURSI; kursi++) {//
+            if (pilihan[kursi]) {//
+                TERPESAN[penayangan][kursi] = true;//
             }
         }
         RIWAYAT[jumlahTransaksi] = struk;
