@@ -11,7 +11,7 @@ public class main {//Kelas yang bisa diakses dari kelas manapun
             "Batman",
             "3726 MDPL"
     };
-    static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Horror"}; // Array untuk menyimpan genre film
+    static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Romantic Drama"}; // Array untuk menyimpan genre film
     static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000}; // Array untuk menyimpan harga film
     static final String[] JADWAL = {"10:00", "13:00", "15:00", "17:00", "19:00", "21:00"}; // Array untuk menyimpan jadwal film
     static final int BARIS = 5; // menentukan jumlah baris kursi ke-5
