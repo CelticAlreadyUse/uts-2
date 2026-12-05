@@ -11,7 +11,7 @@ public class main {//Kelas yang bisa diakses dari kelas manapun
             "Batman",
             "3726 MDPL"
     };
-    static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Romantic Drama"}; // Array untuk menyimpan genre film
+    static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Romantic Drama"};//Array untuk menyimpan genre film
     static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000}; // Array untuk menyimpan harga film
     static final String[] JADWAL = {"10:00", "13:00", "15:00", "17:00", "19:00", "21:00"}; // Array untuk menyimpan jadwal film
     static final int BARIS = 5; // menentukan jumlah baris kursi ke-5
@@ -57,7 +57,8 @@ public class main {//Kelas yang bisa diakses dari kelas manapun
                 break; // Menghentikan proses pada case 3 agar tidak melanjutkan ke case berikutnya.
                 }
 
-      } while (menu != 4 && menu != -1); // Perulangan terus berjalan selama menu bukan 4 dan bukan -1. Angka 4 digunakan untuk keluar, sedangkan -1 menandakan input telah berakhir.
+      } while (menu != 4 && menu != -1);//Perulangan terus berjalan selama menu bukan 4 dan bukan -1. Angka 4 digunakan untuk keluar,
+       //sedangkan -1 menandakan input telah berakhir.
     System.out.println("Terima kasih"); // Menampilkan pesan terima kasih setelah perulangan selesai.
     input.close(); // Menutup objek Scanner setelah tidak digunakan lagi.
 }
@@ -74,7 +75,8 @@ static int bacaAngka(Scanner input, String pesan, int min, int max) {
             return -1; // Mengembalikan nilai -1 jika tidak ada input lagi sehingga method selesai.
         }
 
-        String teks = input.nextLine().trim(); // Membaca input pengguna sebagai String dan untuk \n untuk menghapus spasi di awal serta akhir teks.
+        String teks = input.nextLine().trim(); // Membaca input pengguna sebagai String dan untuk \n untuk menghapus 
+        //spasi di awal serta akhir teks.
         int angka = 0; // Mendeklarasikan variabel angka dengan tipe data integer dan nilai awal 0.
         boolean valid = !teks.isEmpty(); // Menentukan apakah input tidak kosong. Jika kosong, valid bernilai false.
 
@@ -105,7 +107,7 @@ static int bacaAngka(Scanner input, String pesan, int min, int max) {
     }
 }
 
-    // BATAS 
+    // BATAS KERJA ANGGOTA 1 
 
     static void tampilkanDaftarFilm() {  // Method untuk menampilkan daftar semua film yang tersedia
         for (int film = 0; film < judul.length; film++) { // Perulangan untuk memeriksa setiap film dalam array judul
