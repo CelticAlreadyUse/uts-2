@@ -22,7 +22,7 @@ public class main {//Kelas yang bisa diakses dari kelas manapun.
     // JUMLAH_KURSI menentukan jumlah kursi untuk setiap film
     // false berarti kursi belum dipesan, sedangkan true berarti kursi sudah dipesan
 
-    // Anggota 4 — Simpan hingga 100 struk selama program berjalan.
+    // Simpan hingga 100 struk selama program berjalan.
     static final String[] RIWAYAT = new String[100];
     static int jumlahTransaksi = 0;
 
@@ -182,7 +182,7 @@ static int bacaAngka(Scanner input, String pesan, int min, int max) {
         return true;//mengakhiri fungsi dari pilihankursi juga mengirim status true 
     } 
 
-    // Anggota 4 — Pembayaran, konfirmasi, struk, dan riwayat.
+    //  Pembayaran, konfirmasi, struk, dan riwayat.
     // Kalikan harga satu tiket dalam rupiah dengan jumlah tiket yang dipilih.
     public static int hitungTotal(int harga, int jumlah) {
         return harga * jumlah;
