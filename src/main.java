@@ -1,5 +1,4 @@
 import java.util.Scanner;//Perintah untuk memasukkan atau memanggil kelas Scanner dari pustaka bawaan Java 
-
 public class main {//Kelas yang bisa diakses dari kelas manapun
     // Indeks yang sama pada semua array merujuk pada film yang sama.
     static final int[] ID_FILM = {1, 2, 3, 4, 5, 6}; // Array untuk menyimpan ID film dengan tipe data integer 
@@ -9,8 +8,7 @@ public class main {//Kelas yang bisa diakses dari kelas manapun
             "Inside Out",
             "Moana",
             "Batman",
-            "3726 MDPL"
-    };
+            "3726 MDPL" };
     static final String[] GENRE = {"Action", "Action", "Animation", "Animation", "Action", "Romantic Drama"};//Array untuk 
     //menyimpan genre film
     static final int[] HARGA = {45000, 40000, 35000, 35000, 45000, 30000}; // Array untuk menyimpan harga film
@@ -18,7 +16,6 @@ public class main {//Kelas yang bisa diakses dari kelas manapun
     static final int BARIS = 5; // menentukan jumlah baris kursi ke-5
     static final int KOLOM = 6; // menentukan jumlah baris kursi ke-6
     static final int JUMLAH_KURSI = BARIS * KOLOM; // Jumlah kursi dalam satu penayangan
-
     static final boolean[][] TERPESAN = new boolean[judul.length][JUMLAH_KURSI];
     // Array 2 dimensi untuk menyimpan status pemesanan kursi setiap film
     // judul.length menentukan jumlah film yang tersedia
