@@ -1,5 +1,5 @@
 import java.util.Scanner;//Perintah untuk memasukkan atau memanggil kelas Scanner dari pustaka bawaan Java 
-public class main {//Kelas yang bisa diakses dari kelas manapun
+public class main {//Kelas yang bisa diakses dari kelas manapun.
     // Indeks yang sama pada semua array merujuk pada film yang sama.
     static final int[] ID_FILM = {1, 2, 3, 4, 5, 6}; // Array untuk menyimpan ID film dengan tipe data integer 
     static final String[] judul = { // Array untuk menyimpan daftar judul film dengan tipe data string
